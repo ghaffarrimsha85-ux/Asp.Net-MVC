@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ColorsDbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ColorMaster">
+          <Key>
+            <PropertyRef Name="ColorId" />
+          </Key>
+          <Property Name="ColorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ColorName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="RGB" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="HexCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="FileColors">
+          <Key>
+            <PropertyRef Name="FileColorId" />
+          </Key>
+          <Property Name="FileColorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileId" Type="int" />
+          <Property Name="RGB" Type="nvarchar" MaxLength="20" />
+          <Property Name="HexCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="MatchPercentage" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="IsMatched" Type="bit" />
+          <Property Name="MatchedColorId" Type="int" />
+        </EntityType>
+        <EntityType Name="UploadedFiles">
+          <Key>
+            <PropertyRef Name="FileId" />
+          </Key>
+          <Property Name="FileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="FileType" Type="nvarchar" MaxLength="20" />
+          <Property Name="FilePath" Type="nvarchar" MaxLength="500" />
+          <Property Name="UploadedDate" Type="datetime" />
+        </EntityType>
+        <Association Name="FK__FileColor__FileI__5070F446">
+          <End Role="UploadedFiles" Type="Self.UploadedFiles" Multiplicity="0..1" />
+          <End Role="FileColors" Type="Self.FileColors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UploadedFiles">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="FileColors">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ColorsDbModelStoreContainer">
+          <EntitySet Name="ColorMaster" EntityType="Self.ColorMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FileColors" EntityType="Self.FileColors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UploadedFiles" EntityType="Self.UploadedFiles" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__FileColor__FileI__5070F446" Association="Self.FK__FileColor__FileI__5070F446">
+            <End Role="UploadedFiles" EntitySet="UploadedFiles" />
+            <End Role="FileColors" EntitySet="FileColors" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ColorsDbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ColorMaster">
+          <Key>
+            <PropertyRef Name="ColorId" />
+          </Key>
+          <Property Name="ColorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ColorName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RGB" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HexCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="FileColor">
+          <Key>
+            <PropertyRef Name="FileColorId" />
+          </Key>
+          <Property Name="FileColorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FileId" Type="Int32" />
+          <Property Name="RGB" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="HexCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MatchPercentage" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="IsMatched" Type="Boolean" />
+          <Property Name="MatchedColorId" Type="Int32" />
+          <NavigationProperty Name="UploadedFile" Relationship="Self.FK__FileColor__FileI__5070F446" FromRole="FileColors" ToRole="UploadedFiles" />
+        </EntityType>
+        <EntityType Name="UploadedFile">
+          <Key>
+            <PropertyRef Name="FileId" />
+          </Key>
+          <Property Name="FileId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FileType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FilePath" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UploadedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="FileColors" Relationship="Self.FK__FileColor__FileI__5070F446" FromRole="UploadedFiles" ToRole="FileColors" />
+        </EntityType>
+        <Association Name="FK__FileColor__FileI__5070F446">
+          <End Role="UploadedFiles" Type="Self.UploadedFile" Multiplicity="0..1" />
+          <End Role="FileColors" Type="Self.FileColor" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UploadedFiles">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="FileColors">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ColorsDbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ColorMasters" EntityType="Self.ColorMaster" />
+          <EntitySet Name="FileColors" EntityType="Self.FileColor" />
+          <EntitySet Name="UploadedFiles" EntityType="Self.UploadedFile" />
+          <AssociationSet Name="FK__FileColor__FileI__5070F446" Association="Self.FK__FileColor__FileI__5070F446">
+            <End Role="UploadedFiles" EntitySet="UploadedFiles" />
+            <End Role="FileColors" EntitySet="FileColors" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ColorsDbModelStoreContainer" CdmEntityContainer="ColorsDbEntities">
+          <EntitySetMapping Name="ColorMasters">
+            <EntityTypeMapping TypeName="ColorsDbModel.ColorMaster">
+              <MappingFragment StoreEntitySet="ColorMaster">
+                <ScalarProperty Name="ColorId" ColumnName="ColorId" />
+                <ScalarProperty Name="ColorName" ColumnName="ColorName" />
+                <ScalarProperty Name="RGB" ColumnName="RGB" />
+                <ScalarProperty Name="HexCode" ColumnName="HexCode" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FileColors">
+            <EntityTypeMapping TypeName="ColorsDbModel.FileColor">
+              <MappingFragment StoreEntitySet="FileColors">
+                <ScalarProperty Name="FileColorId" ColumnName="FileColorId" />
+                <ScalarProperty Name="FileId" ColumnName="FileId" />
+                <ScalarProperty Name="RGB" ColumnName="RGB" />
+                <ScalarProperty Name="HexCode" ColumnName="HexCode" />
+                <ScalarProperty Name="MatchPercentage" ColumnName="MatchPercentage" />
+                <ScalarProperty Name="IsMatched" ColumnName="IsMatched" />
+                <ScalarProperty Name="MatchedColorId" ColumnName="MatchedColorId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UploadedFiles">
+            <EntityTypeMapping TypeName="ColorsDbModel.UploadedFile">
+              <MappingFragment StoreEntitySet="UploadedFiles">
+                <ScalarProperty Name="FileId" ColumnName="FileId" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileType" ColumnName="FileType" />
+                <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+                <ScalarProperty Name="UploadedDate" ColumnName="UploadedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
